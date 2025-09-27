@@ -1,0 +1,23 @@
+
+services:
+  api:
+    build: ./backend
+    image: smart-doc-chat-day3-api:latest
+    environment:
+      HF_EMBEDDINGS_MODEL: "sentence-transformers/all-MiniLM-L6-v2"
+      PERSIST_DIR: "/data/chroma"
+      LANGCHAIN_TRACING_V2: "false"
+      # OPENAI_API_KEY: "sk-..."
+    volumes:
+      - ./data:/data
+    ports:
+      - "8000:8000"
+  ui:
+    build: ./frontend
+    image: smart-doc-chat-day3-ui:latest
+    environment:
+      API_URL: "http://api:8000"
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
